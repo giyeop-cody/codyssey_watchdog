@@ -1,0 +1,14 @@
+name = "codyssey-watchdog"
+main = "worker.js"
+compatibility_date = "2026-07-01"
+
+# 15분마다 감시. GitHub 스케줄러와 무관한 Cloudflare 자체 크론.
+[triggers]
+crons = ["*/15 * * * *"]
+
+# 배포 후 시크릿 등록 (파일에 값 쓰지 말 것):
+#   wrangler secret put GH_TOKEN
+#   → fine-grained PAT (대상 레포: Actions RW + Contents Read)
+# 선택 변수 (기본값이 worker.js에 내장):
+#   OWNER   (기본 "giyeop-cody")
+#   TARGETS (JSON 문자열, 기본 4레포 목록)
